@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Revu – honest product reviews</title>
+<style>
+:root{--bg:#eef2f4;--card:#fff;--tx:#10222b;--mu:#5d7079;--bd:#dbe3e7;--ac:#0e7c74;--ac2:#fff;--st:#f2a900;--inp:#f6f9fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1519;--card:#142229;--tx:#e8f1f4;--mu:#8fa5ae;--bd:#243640;--ac:#2fb8ad;--ac2:#06201e;--inp:#0f1b21}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}a{color:var(--ac)}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd)}
+.bar{max-width:680px;margin:auto;display:flex;gap:10px;align-items:center;padding:10px 14px}
+.logo{font-weight:800;font-size:22px;color:var(--ac)}
+.search{flex:1;min-width:0;border:1px solid var(--bd);background:var(--inp);color:var(--tx);border-radius:22px;padding:9px 16px;font:inherit}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:7px 16px;font-weight:600}
+.btn.p{background:var(--ac);color:var(--ac2);border-color:var(--ac)}.btn.on{background:var(--tx);color:var(--card)}.btn:disabled{opacity:.6;cursor:wait}
+main{max-width:680px;margin:auto;padding:14px 14px 90px}.tabs{display:flex;gap:8px;margin-bottom:12px}
+.post{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:14px;overflow:hidden;cursor:pointer}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--ac);color:var(--ac2);display:grid;place-items:center;font-weight:800;flex:none}
+.who{flex:1;min-width:0;line-height:1.25}.who small{color:var(--mu)}
+.pimg,.noimg{width:100%;aspect-ratio:16/10;display:block;background:var(--inp)}.pimg{object-fit:cover}.noimg{display:grid;place-items:center;font-size:64px}
+.pb{padding:12px 14px}.pb h3{margin:0 0 4px;font-size:19px}.pb p{margin:4px 0;color:var(--mu);overflow-wrap:anywhere}
+.stars{color:var(--st);white-space:nowrap}
+.row{display:flex;gap:14px;margin-top:8px}.row button{border:0;background:none;padding:4px 0;color:var(--mu);font-weight:600}
+.fab{position:fixed;right:18px;bottom:18px;z-index:15;padding:13px 22px;border-radius:28px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+#ov{position:fixed;inset:0;background:rgba(5,12,16,.6);display:none;z-index:40;overflow:auto;padding:20px 12px 30px}#ov.show{display:block}
+.modal{background:var(--card);max-width:520px;margin:auto;border-radius:16px;padding:18px;position:relative}
+.x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:26px;color:var(--mu)}
+h2{margin:0 0 12px;font-size:22px}label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,textarea{width:100%;border:1px solid var(--bd);background:var(--inp);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit}textarea{min-height:80px}
+.pick button{border:0;background:none;font-size:30px;color:var(--bd);padding:0 2px}.pick button.f{color:var(--st)}
+.rv{border-top:1px solid var(--bd);padding:10px 0;overflow-wrap:anywhere}.err{color:#d23b3b;font-size:14px;min-height:20px}
+.g{width:100%;display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-weight:600}
+.or{text-align:center;color:var(--mu);font-size:14px;margin:10px 0}.two{display:flex;gap:8px}.two .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--tx);color:var(--card);padding:9px 18px;border-radius:20px;display:none;z-index:60;font-size:14px;max-width:90vw;text-align:center}
+</style></head><body>
+<header><div class="bar"><span class="logo">Revu</span>
+<input id="q" class="search" type="search" placeholder="Search products, people, reviews" aria-label="Search"><button id="auth" class="btn p">Log in</button></div></header>
+<main><div class="tabs"><button class="btn on" data-tab="all">For you</button><button class="btn" data-tab="fol">Following</button></div><div id="feed"><div class="empty">Loading…</div></div></main>
+<button class="btn p fab" id="post">+ Post a product</button>
+<div id="ov" role="dialog" aria-modal="true"></div><div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // who I follow (private to me)
+    match /users/{uid}/following/{other} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid && other != uid;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0 && request.resource.data.description.size() <= 500
+        && request.resource.data.image is string && request.resource.data.image.size() < 700000
+        && request.resource.data.ratingSum == 0 && request.resource.data.ratingCount == 0;
+      // anyone logged in may only change the rating totals (updated when they review)
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ratingSum', 'ratingCount'])
+        && request.resource.data.ratingSum >= 0 && request.resource.data.ratingCount >= 0;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+
+      match /reviews/{reviewId} {
+        allow read: if true;
+        allow create, update: if request.auth != null
+          && reviewId == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.rating is int
+          && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 400
+          && get(/databases/$(database)/documents/posts/$(postId)).data.uid != request.auth.uid;
+      }
+    }
+  }
+}
